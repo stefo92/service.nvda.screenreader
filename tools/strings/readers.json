@@ -1,0 +1,366 @@
+{
+ "32100": {
+  "en": "button",
+  "it": "pulsante"
+ },
+ "32101": {
+  "en": "check box",
+  "it": "casella di controllo"
+ },
+ "32102": {
+  "en": "edit",
+  "it": "casella di testo"
+ },
+ "32103": {
+  "en": "slider",
+  "it": "cursore"
+ },
+ "32104": {
+  "en": "spin button",
+  "it": "selettore"
+ },
+ "32105": {
+  "en": "scroll bar",
+  "it": "barra di scorrimento"
+ },
+ "32106": {
+  "en": "folder",
+  "it": "cartella"
+ },
+ "32107": {
+  "en": "category",
+  "it": "categoria"
+ },
+ "32108": {
+  "en": "checked",
+  "it": "attivato"
+ },
+ "32109": {
+  "en": "not checked",
+  "it": "non attivato"
+ },
+ "32110": {
+  "en": "selected",
+  "it": "selezionato"
+ },
+ "32111": {
+  "en": "not selected",
+  "it": "non selezionato"
+ },
+ "32112": {
+  "en": "watched",
+  "it": "già visto"
+ },
+ "32113": {
+  "en": "not watched",
+  "it": "non visto"
+ },
+ "32114": {
+  "en": "playing",
+  "it": "in riproduzione"
+ },
+ "32115": {
+  "en": "recording",
+  "it": "in registrazione"
+ },
+ "32116": {
+  "en": "recording scheduled",
+  "it": "registrazione programmata"
+ },
+ "32117": {
+  "en": "disabled",
+  "it": "disabilitato"
+ },
+ "32118": {
+  "en": "update available",
+  "it": "aggiornamento disponibile"
+ },
+ "32119": {
+  "en": "Parent folder",
+  "it": "Cartella superiore"
+ },
+ "32120": {
+  "en": "Main menu",
+  "it": "Menu principale"
+ },
+ "32121": {
+  "en": "View options",
+  "it": "Opzioni di visualizzazione"
+ },
+ "32122": {
+  "en": "Empty list",
+  "it": "Elenco vuoto"
+ },
+ "32123": {
+  "en": "No name",
+  "it": "Senza nome"
+ },
+ "32124": {
+  "en": "empty",
+  "it": "vuoto"
+ },
+ "32125": {
+  "en": "hidden text",
+  "it": "testo nascosto"
+ },
+ "32126": {
+  "en": "Loading",
+  "it": "Caricamento in corso"
+ },
+ "32127": {
+  "en": "Settings level",
+  "it": "Livello delle impostazioni"
+ },
+ "32128": {
+  "en": "{}% watched",
+  "it": "visto al {}%"
+ },
+ "32129": {
+  "en": "{}%",
+  "it": "{}%"
+ },
+ "32130": {
+  "en": "season {} episode {}",
+  "it": "stagione {} episodio {}"
+ },
+ "32131": {
+  "en": "{} episodes",
+  "it": "{} episodi"
+ },
+ "32132": {
+  "en": "{} of {} episodes to watch",
+  "it": "{} episodi su {} da vedere"
+ },
+ "32133": {
+  "en": "{} to {}",
+  "it": "{} - {}"
+ },
+ "32134": {
+  "en": "capital {}",
+  "it": "{} maiuscola"
+ },
+ "32135": {
+  "en": "{} deleted",
+  "it": "{} eliminato"
+ },
+ "32136": {
+  "en": "character typed",
+  "it": "carattere inserito"
+ },
+ "32137": {
+  "en": "character deleted",
+  "it": "carattere eliminato"
+ },
+ "32138": {
+  "en": "Move cursor left",
+  "it": "Sposta il cursore a sinistra"
+ },
+ "32139": {
+  "en": "Move cursor right",
+  "it": "Sposta il cursore a destra"
+ },
+ "32140": {
+  "en": "Caps lock",
+  "it": "Blocco maiuscole"
+ },
+ "32141": {
+  "en": "Suggestions",
+  "it": "Suggerimenti"
+ },
+ "32142": {
+  "en": "Seek bar",
+  "it": "Barra di avanzamento"
+ },
+ "32143": {
+  "en": "Play",
+  "it": "Riproduci"
+ },
+ "32144": {
+  "en": "Pause",
+  "it": "Pausa"
+ },
+ "32145": {
+  "en": "Stop",
+  "it": "Ferma"
+ },
+ "32146": {
+  "en": "Previous",
+  "it": "Precedente"
+ },
+ "32147": {
+  "en": "Next",
+  "it": "Successivo"
+ },
+ "32148": {
+  "en": "Rewind",
+  "it": "Riavvolgi"
+ },
+ "32149": {
+  "en": "Fast forward",
+  "it": "Avanza velocemente"
+ },
+ "32150": {
+  "en": "{}, information",
+  "it": "{}, informazioni"
+ },
+ "32151": {
+  "en": "rating {}",
+  "it": "valutazione {}"
+ },
+ "32152": {
+  "en": "in sync",
+  "it": "sincronizzato"
+ },
+ "32153": {
+  "en": "for the hearing impaired",
+  "it": "per non udenti"
+ },
+ "32154": {
+  "en": "Left pane",
+  "it": "Riquadro sinistro"
+ },
+ "32155": {
+  "en": "Right pane",
+  "it": "Riquadro destro"
+ },
+ "32156": {
+  "en": "Choose a profile",
+  "it": "Scegli un profilo"
+ },
+ "32157": {
+  "en": "Full screen",
+  "it": "Schermo intero"
+ },
+ "32165": {
+  "en": "space",
+  "it": "spazio"
+ },
+ "32166": {
+  "en": "exclamation mark",
+  "it": "punto esclamativo"
+ },
+ "32167": {
+  "en": "quotation mark",
+  "it": "virgolette"
+ },
+ "32168": {
+  "en": "number sign",
+  "it": "cancelletto"
+ },
+ "32169": {
+  "en": "dollar",
+  "it": "dollaro"
+ },
+ "32170": {
+  "en": "percent",
+  "it": "percento"
+ },
+ "32171": {
+  "en": "ampersand",
+  "it": "e commerciale"
+ },
+ "32172": {
+  "en": "apostrophe",
+  "it": "apostrofo"
+ },
+ "32173": {
+  "en": "left parenthesis",
+  "it": "parentesi aperta"
+ },
+ "32174": {
+  "en": "right parenthesis",
+  "it": "parentesi chiusa"
+ },
+ "32175": {
+  "en": "asterisk",
+  "it": "asterisco"
+ },
+ "32176": {
+  "en": "plus",
+  "it": "più"
+ },
+ "32177": {
+  "en": "comma",
+  "it": "virgola"
+ },
+ "32178": {
+  "en": "hyphen",
+  "it": "trattino"
+ },
+ "32179": {
+  "en": "period",
+  "it": "punto"
+ },
+ "32180": {
+  "en": "slash",
+  "it": "barra"
+ },
+ "32181": {
+  "en": "colon",
+  "it": "due punti"
+ },
+ "32182": {
+  "en": "semicolon",
+  "it": "punto e virgola"
+ },
+ "32183": {
+  "en": "less than",
+  "it": "minore"
+ },
+ "32184": {
+  "en": "equals",
+  "it": "uguale"
+ },
+ "32185": {
+  "en": "greater than",
+  "it": "maggiore"
+ },
+ "32186": {
+  "en": "question mark",
+  "it": "punto interrogativo"
+ },
+ "32187": {
+  "en": "at sign",
+  "it": "chiocciola"
+ },
+ "32188": {
+  "en": "left bracket",
+  "it": "parentesi quadra aperta"
+ },
+ "32189": {
+  "en": "backslash",
+  "it": "barra rovesciata"
+ },
+ "32190": {
+  "en": "right bracket",
+  "it": "parentesi quadra chiusa"
+ },
+ "32191": {
+  "en": "caret",
+  "it": "accento circonflesso"
+ },
+ "32192": {
+  "en": "underscore",
+  "it": "trattino basso"
+ },
+ "32193": {
+  "en": "grave accent",
+  "it": "accento grave"
+ },
+ "32194": {
+  "en": "left brace",
+  "it": "parentesi graffa aperta"
+ },
+ "32195": {
+  "en": "vertical bar",
+  "it": "barra verticale"
+ },
+ "32196": {
+  "en": "right brace",
+  "it": "parentesi graffa chiusa"
+ },
+ "32197": {
+  "en": "tilde",
+  "it": "tilde"
+ }
+}

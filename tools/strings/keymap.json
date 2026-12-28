@@ -1,0 +1,15 @@
+{
+  "32300": {"en": "Control", "it": "Control"},
+  "32301": {"en": "Shift", "it": "Maiusc"},
+  "32302": {"en": "Alt", "it": "Alt"},
+  "32303": {"en": "Long press", "it": "Pressione prolungata"},
+  "32310": {"en": "list the shortcuts", "it": "elenca le scorciatoie"},
+  "32311": {"en": "repeat the current item", "it": "ripeti l'elemento corrente"},
+  "32312": {"en": "details of the current item", "it": "dettagli dell'elemento corrente"},
+  "32313": {"en": "read the whole window", "it": "leggi tutta la finestra"},
+  "32314": {"en": "playback status", "it": "stato della riproduzione"},
+  "32315": {"en": "stop speaking", "it": "interrompi la lettura"},
+  "32316": {"en": "turn speech on or off", "it": "attiva o disattiva la voce"},
+  "32317": {"en": "open the screen reader settings", "it": "apri le impostazioni dello screen reader"},
+  "32320": {"en": "{}, not installed", "it": "{}, non installata"}
+}

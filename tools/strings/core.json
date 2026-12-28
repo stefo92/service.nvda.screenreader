@@ -1,0 +1,86 @@
+{
+ "32000": {
+  "en": "Muted",
+  "it": "Audio disattivato"
+ },
+ "32001": {
+  "en": "Sound on",
+  "it": "Audio attivato"
+ },
+ "32002": {
+  "en": "Playback stopped",
+  "it": "Riproduzione interrotta"
+ },
+ "32003": {
+  "en": "Playing",
+  "it": "In riproduzione"
+ },
+ "32004": {
+  "en": "Resumed",
+  "it": "Ripresa"
+ },
+ "32005": {
+  "en": "Speed {}x",
+  "it": "Velocità {}x"
+ },
+ "32006": {
+  "en": "Nothing is playing",
+  "it": "Nessuna riproduzione in corso"
+ },
+ "32007": {
+  "en": "{} of {}",
+  "it": "{} di {}"
+ },
+ "32008": {
+  "en": "ends at {}",
+  "it": "termina alle {}"
+ },
+ "32010": {
+  "en": "Notification",
+  "it": "Notifica"
+ },
+ "32011": {
+  "en": "Library update started",
+  "it": "Aggiornamento della libreria avviato"
+ },
+ "32012": {
+  "en": "Library update finished",
+  "it": "Aggiornamento della libreria completato"
+ },
+ "32020": {
+  "en": "Kodi ready",
+  "it": "Kodi è pronto"
+ },
+ "32021": {
+  "en": "Press {} for the list of keyboard shortcuts",
+  "it": "Premi {} per l'elenco delle scorciatoie da tastiera"
+ },
+ "32022": {
+  "en": "No further information",
+  "it": "Nessuna altra informazione"
+ },
+ "32023": {
+  "en": "Speech on",
+  "it": "Voce attivata"
+ },
+ "32024": {
+  "en": "Speech off",
+  "it": "Voce disattivata"
+ },
+ "32025": {
+  "en": "Keyboard shortcuts",
+  "it": "Scorciatoie da tastiera"
+ },
+ "32026": {
+  "en": "Shortcuts installed",
+  "it": "Scorciatoie installate"
+ },
+ "32027": {
+  "en": "Shortcuts removed",
+  "it": "Scorciatoie rimosse"
+ },
+ "32028": {
+  "en": "The shortcuts could not be changed",
+  "it": "Non è stato possibile modificare le scorciatoie"
+ }
+}

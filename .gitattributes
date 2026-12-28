@@ -1,0 +1,2 @@
+# Keep every file byte for byte: .cmd files need CRLF, Install.ps1 its BOM
+* -text

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings version="1">
+	<section id="service.nvda.screenreader">
+		<category id="speech" label="32200">
+			<group id="1">
+				<setting id="enabled" type="boolean" label="32210" help="32211">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="braille" type="boolean" label="32212" help="32213">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="speak_roles" type="boolean" label="32214" help="32215">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="speak_position" type="boolean" label="32216" help="32217">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="speak_descriptions" type="boolean" label="32218" help="32219">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="auto_details_delay" type="integer" label="32222" help="32223">
+					<level>0</level>
+					<default>0</default>
+					<constraints>
+						<options>
+							<option label="32224">0</option>
+							<option label="32225">1</option>
+							<option label="32226">2</option>
+							<option label="32227">3</option>
+							<option label="32228">5</option>
+							<option label="32229">10</option>
+						</options>
+					</constraints>
+					<control type="list" format="integer">
+						<heading>32222</heading>
+					</control>
+				</setting>
+				<setting id="echo_characters" type="boolean" label="32220" help="32221">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+			</group>
+		</category>
+		<category id="playback" label="32201">
+			<group id="1">
+				<setting id="speak_playback" type="boolean" label="32240" help="32241">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="speak_seek" type="boolean" label="32242" help="32243">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="speak_notifications" type="boolean" label="32244" help="32245">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="speak_progress" type="boolean" label="32246" help="32247">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+			</group>
+		</category>
+		<category id="keyboard" label="32202">
+			<group id="1">
+				<setting id="list_shortcuts" type="action" label="32260" help="32261">
+					<level>0</level>
+					<data>NotifyAll(service.nvda.screenreader,HELP)</data>
+					<control type="button" format="action"/>
+				</setting>
+				<setting id="install_keymap" type="action" label="32262" help="32263">
+					<level>0</level>
+					<data>NotifyAll(service.nvda.screenreader,INSTALL_KEYMAP)</data>
+					<control type="button" format="action"/>
+				</setting>
+				<setting id="remove_keymap" type="action" label="32264" help="32265">
+					<level>0</level>
+					<data>NotifyAll(service.nvda.screenreader,REMOVE_KEYMAP)</data>
+					<control type="button" format="action"/>
+				</setting>
+			</group>
+		</category>
+		<category id="advanced" label="32203">
+			<group id="1">
+				<setting id="poll_interval" type="integer" label="32280" help="32281">
+					<level>2</level>
+					<default>100</default>
+					<constraints>
+						<options>
+							<option label="32282">50</option>
+							<option label="32283">100</option>
+							<option label="32284">150</option>
+							<option label="32285">200</option>
+							<option label="32286">300</option>
+							<option label="32287">500</option>
+						</options>
+					</constraints>
+					<control type="list" format="integer">
+						<heading>32280</heading>
+					</control>
+				</setting>
+				<setting id="log_speech" type="boolean" label="32288" help="32289">
+					<level>2</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+			</group>
+		</category>
+	</section>
+</settings>
