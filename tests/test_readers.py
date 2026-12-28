@@ -157,6 +157,19 @@ class ListTest(ReaderTestCase):
             self.assertIsNone(reader.focus(3))
         self.assertEqual(['b', '2 of 2'], reader.focus(3).texts())
 
+    def test_list_that_empties_while_being_described_is_skipped(self):
+        reader = get_reader(10040)
+        self.show_item(50, 1, 2, Label='a')
+
+        def empty(element):
+            xbmc.labels.clear()
+            xbmc.conds.clear()
+            return ''
+        with mock.patch.object(reader, 'description', empty):
+            self.assertIsNone(reader.focus(50))
+        self.show_item(50, 1, 1, Label='b')
+        self.assertIn('b', reader.focus(50).label)
+
     def test_widget_name_when_the_list_changes(self):
         reader = get_reader(10000)
         self.show_item(9000, 1, 12, Label='Movies')

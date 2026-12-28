@@ -78,8 +78,9 @@ class Reader:
         if self._focus is None or self._focus.key != element.key:
             before = self._focus, self._place
             self._focus = self._describe(element)
-            if isinstance(element, ListItem) and self.element(control_id).key != element.key:
-                # A mixture of two items: forget it, the next check reads the new one.
+            now = self.element(control_id) if isinstance(element, ListItem) else element
+            if now is None or now.key != element.key:
+                # A mixture of two items, or a list being refilled: forget it, the next check reads the new one.
                 self._focus, self._place = before
                 return None
         last = self._focus

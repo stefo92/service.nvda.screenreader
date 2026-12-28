@@ -6,7 +6,7 @@ Add-on per Kodi (`service.nvda.screenreader`) che rende il programma utilizzabil
 
 ## Installazione
 
-Scarica `NVDA-Kodi-1.0.0-installer.zip` dalla [pagina delle versioni](https://github.com/stefo92/service.nvda.screenreader/releases), estrailo e apri `Installa.cmd`.
+Scarica il file `NVDA-Kodi-…-installer.zip` dalla [pagina delle versioni](https://github.com/stefo92/service.nvda.screenreader/releases), estrailo e apri `Installa.cmd`.
 
 - Guida per l'utente: [docs/GUIDA.md](docs/GUIDA.md)
 - Struttura del codice (in inglese): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
