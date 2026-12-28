@@ -6,7 +6,7 @@ from ..textutil import clean
 from . import details
 from .base import Reader, control_text
 from .items import LIVE_TV_PATH, GuideProgramme, ListItem, is_guide_grid
-from .strings import FULLSCREEN, LEFT_PANE, MAIN_MENU, NEXT, OPTIONS, PAUSE, PLAY, RIGHT_PANE, STOP
+from .strings import DISABLED, FULLSCREEN, LEFT_PANE, MAIN_MENU, NEXT, OPTIONS, PAUSE, PLAY, RIGHT_PANE, STOP
 
 SIDE_MENU = 9000
 _CLIENT_SUFFIX = re.compile(r'@-?\d+$')  # Kodi 21 calls a group of channels 'All channels@-1'
@@ -126,6 +126,25 @@ class GuideReader(LiveTvReader):
 
     def item_details(self, control_id):
         return details.item_texts() if is_guide_grid(control_id) else super().item_details(control_id)
+
+
+class ManagedChannel(ListItem):
+    """A channel in Kodi's channel manager: what is on air does not matter there."""
+
+    def _states(self):
+        return super()._states() + ([DISABLED] if self.prop('ActiveChannel') == 'false' else [])
+
+    def label(self):
+        return self.prop('Name') or super().label()
+
+    def description(self):
+        return ''
+
+
+class ChannelManagerReader(Reader):
+    def element(self, control_id):
+        element = super().element(control_id)
+        return ManagedChannel(control_id, self.folder(), self.skin) if isinstance(element, ListItem) else element
 
 
 class GuideControlsReader(Reader):

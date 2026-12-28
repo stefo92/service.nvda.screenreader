@@ -234,6 +234,50 @@ class ListTest(ReaderTestCase):
             self.show_programme('Local', '', -5, hours=42, day='Tuesday')
             self.assertEqual(['2 Local, No information available'], reader.focus(50).texts())
 
+    def world_live_tv(self, name, window=13000):
+        xbmc.labels['Window.Property(xmlfile)'] = r'C:\addons\plugin.video.wltvhelper\resources\%s' % name
+        return get_reader(window)
+
+    def test_buttons_of_world_live_tv(self):
+        xbmcaddon.strings.update({strings.MOVE_UP: 'Move up', strings.ADD_LIST: 'Add a list'})
+        reader = self.world_live_tv('ListMaker.xml')
+        self.skin.types.update({control: 'button' for control in (22, 32, 41, 42, 99, 101, 102, 103, 104, 105, 106, 201)})
+        self.show_item(100, 2, 3, Label='Two')
+        self.assertEqual('Two', reader.focus(100).label.split(', ')[-1])
+        self.show(101, '')
+        focus = reader.focus(101)
+        self.assertEqual(('Move up', 'Two, 2 of 3'), (focus.label, focus.value))
+        xbmc.labels.update({'Container(100).ListItem.Label': 'One', 'Container(100).CurrentItem': '1'})
+        now = reader.focus(101)
+        self.assertEqual((focus.key, 'One, 1 of 3'), (now.key, now.value))
+        self.show_item(100, 3, 3, Label='')
+        self.assertEqual('Add a list', reader.focus(100).label.split(', ')[-1])
+        for name, buttons in (('ListMaker.xml', (99, 101, 102, 103, 104, 105, 106, 201)),
+                              ('CompileDialog.xml', (22, 32, 41, 42)), ('ListModeSelection.xml', (99,))):
+            self.assertEqual(set(buttons), set(self.world_live_tv(name).names))
+
+    def test_selected_lists_of_world_live_tv(self):
+        xbmcaddon.strings[strings.PARTLY_SELECTED] = 'partly selected'
+        reader = self.world_live_tv('ListMaker.xml')
+        for selected, spoken in (('selected', 'selected'), ('partial', 'partly selected'), ('unselected', '')):
+            self.show_item(200, len(selected), 20, **{'Label': 'Italy', 'Property(selected)': selected})
+            self.assertEqual(spoken, reader.focus(200).value)
+        reader = self.world_live_tv('ListSelection.xml')
+        self.show_item(1, 1, 2, **{'Label': 'Italy', 'Art(icon)': 'selected.png'})
+        self.assertEqual('selected', reader.focus(1).value)
+        self.show_item(1, 2, 2, **{'Label': 'France', 'Art(icon)': 'unselected.png'})
+        self.assertEqual('', reader.focus(1).value)
+        self.assertIsInstance(get_reader(13000), type(reader))
+        xbmc.labels['Window.Property(xmlfile)'] = 'other.xml'
+        self.assertNotIsInstance(get_reader(13000), type(reader))
+
+    def test_channel_manager(self):
+        reader = get_reader(10604)
+        self.show_item(20, 2, 5, **{'Label': 'Rai 2', 'Title': 'Quiz', 'ChannelName': 'Rai 2', 'Property(Name)': 'Rai 2',
+                                    'Property(ActiveChannel)': 'false'})
+        xbmcaddon.strings[strings.DISABLED] = 'disabled'
+        self.assertEqual(['Rai 2', 'disabled', '2 of 5'], reader.focus(20).texts())
+
     def test_names_of_live_tv_folders(self):
         reader = get_reader(10700)
         for name, spoken in (('All channels@-1', 'All channels'), ('tv', ''), ('Sport', 'Sport')):

@@ -326,6 +326,34 @@ msgctxt "#32157"
 msgid "Full screen"
 msgstr ""
 
+msgctxt "#32158"
+msgid "Move up"
+msgstr ""
+
+msgctxt "#32159"
+msgid "Move down"
+msgstr ""
+
+msgctxt "#32160"
+msgid "Choose lists or groups"
+msgstr ""
+
+msgctxt "#32161"
+msgid "Choose groups"
+msgstr ""
+
+msgctxt "#32162"
+msgid "Select all groups"
+msgstr ""
+
+msgctxt "#32163"
+msgid "Add a list"
+msgstr ""
+
+msgctxt "#32164"
+msgid "partly selected"
+msgstr ""
+
 msgctxt "#32165"
 msgid "space"
 msgstr ""
@@ -456,6 +484,10 @@ msgstr ""
 
 msgctxt "#32197"
 msgid "tilde"
+msgstr ""
+
+msgctxt "#32198"
+msgid "Refresh the list"
 msgstr ""
 
 msgctxt "#32200"

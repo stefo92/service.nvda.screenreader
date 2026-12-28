@@ -231,6 +231,34 @@
   "en": "Full screen",
   "it": "Schermo intero"
  },
+ "32158": {
+  "en": "Move up",
+  "it": "Sposta su"
+ },
+ "32159": {
+  "en": "Move down",
+  "it": "Sposta giù"
+ },
+ "32160": {
+  "en": "Choose lists or groups",
+  "it": "Scegli liste o gruppi"
+ },
+ "32161": {
+  "en": "Choose groups",
+  "it": "Scegli i gruppi"
+ },
+ "32162": {
+  "en": "Select all groups",
+  "it": "Seleziona tutti i gruppi"
+ },
+ "32163": {
+  "en": "Add a list",
+  "it": "Aggiungi una lista"
+ },
+ "32164": {
+  "en": "partly selected",
+  "it": "selezionato in parte"
+ },
  "32165": {
   "en": "space",
   "it": "spazio"
@@ -362,5 +390,9 @@
  "32197": {
   "en": "tilde",
   "it": "tilde"
+ },
+ "32198": {
+  "en": "Refresh the list",
+  "it": "Aggiorna la lista"
  }
 }

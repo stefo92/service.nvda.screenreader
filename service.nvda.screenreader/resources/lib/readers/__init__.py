@@ -1,10 +1,12 @@
 """Chooses the reader for a window. Ids: xbmc/guilib/WindowIDs.h in Kodi's sources."""
-from .base import Reader
+from . import worldlivetv
+from ..kodi import info
+from .base import FIRST_ADDON_WINDOW, Reader
 from .dialogs import (BusyReader, ContextMenuReader, FileBrowserReader, FormReader, InfoReader, LoginReader,
                       MessageReader, PlayingInfoReader, ProgrammeInfoReader, ProgressReader, SliderReader, SubtitlesReader, SystemInfoReader,
                       TextViewerReader, VideoInfoReader, WeatherReader)
 from .keyboard import KeyboardReader, NumericReader
-from .media import FileManagerReader, GuideControlsReader, GuideReader, HomeReader, LiveTvReader, MediaReader
+from .media import ChannelManagerReader, FileManagerReader, GuideControlsReader, GuideReader, HomeReader, LiveTvReader, MediaReader
 from .osd import OsdReader, PlayerControlsReader
 from .settings import SettingsReader, SkinSettingsReader
 
@@ -15,6 +17,7 @@ _BY_READER = {
     LiveTvReader: (10700, 10701, 10703, 10704, 10705, 10706, 10708, 10709, 10710, 10711, 10608, 10609),
     GuideReader: (10702, 10707),  # TV and radio
     GuideControlsReader: (10613,),
+    ChannelManagerReader: (10604,),
     SystemInfoReader: (10007,),
     LoginReader: (10029,),
     WeatherReader: (12600,),
@@ -46,4 +49,7 @@ _READERS = {window_id: reader for reader, window_ids in _BY_READER.items() for w
 
 def get_reader(window_id):
     """A new reader for the window; the generic one copes with skins' and add-ons' own windows."""
-    return _READERS.get(window_id, Reader)(window_id)
+    reader = _READERS.get(window_id)
+    if reader is None and window_id >= FIRST_ADDON_WINDOW:
+        reader = worldlivetv.reader_class(info('Window.Property(xmlfile)'))
+    return (reader or Reader)(window_id)

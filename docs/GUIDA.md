@@ -43,6 +43,25 @@ Mentre guardi un canale, premi **I** per sentire il programma in onda, la trama 
 
 Se premendo Destra o Sinistra non senti nulla, premi di nuovo: i programmi lunghi occupano più passi. Sui canali senza guida senti "Nessuna informazione disponibile".
 
+## Riordinare i canali TV
+
+Una volta sola, permetti a Kodi di cambiare l'ordine:
+
+1. Apri Impostazioni, **PVR e Live TV**, categoria **Canali**.
+2. Disattiva **Usa ordine canali dai backend**. Se non c'è, scendi in fondo all'elenco delle categorie fino a "Livello delle impostazioni" e premi Invio finché senti "Esperto".
+
+Poi sposta i canali:
+
+1. Nella stessa categoria apri **Gestisci canali** e premi Destra per andare all'elenco.
+2. Vai sul canale, premi **C** (menu contestuale) e scegli **Sposta**. Senti "selezionato".
+3. Premi **Su** o **Giù** fino alla posizione voluta: la senti a ogni passo.
+4. Premi **Invio** per lasciare il canale lì. Ripeti per gli altri.
+5. Premi Sinistra per tornare ai pulsanti e scegli **OK** per salvare.
+
+## World Live TV
+
+In "Personalizza Liste WLTV", dalla lista premi Destra per i pulsanti: Sposta su, Sposta giù, Scegli liste o gruppi, Seleziona tutti i gruppi, Elimina, Aggiorna la lista. Su un pulsante, Su e Giù cambiano la lista a cui si riferisce. Spostano le tue liste, non i singoli canali.
+
 ## Scorciatoie dell'add-on
 
 | Tasti | Funzione |

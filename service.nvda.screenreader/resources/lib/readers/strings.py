@@ -57,6 +57,14 @@ LEFT_PANE = 32154
 RIGHT_PANE = 32155
 SWITCH_PROFILE = 32156
 FULLSCREEN = 32157
+MOVE_UP = 32158
+MOVE_DOWN = 32159
+CHOOSE_CONTENT = 32160
+CHOOSE_GROUPS = 32161
+ALL_GROUPS = 32162
+ADD_LIST = 32163
+PARTLY_SELECTED = 32164
+REFRESH_LIST = 32198
 
 # Symbols need names, because NVDA is silent on most punctuation at its default symbol level.
 _SYMBOLS = ' !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'

@@ -326,6 +326,34 @@ msgctxt "#32157"
 msgid "Full screen"
 msgstr "Schermo intero"
 
+msgctxt "#32158"
+msgid "Move up"
+msgstr "Sposta su"
+
+msgctxt "#32159"
+msgid "Move down"
+msgstr "Sposta giù"
+
+msgctxt "#32160"
+msgid "Choose lists or groups"
+msgstr "Scegli liste o gruppi"
+
+msgctxt "#32161"
+msgid "Choose groups"
+msgstr "Scegli i gruppi"
+
+msgctxt "#32162"
+msgid "Select all groups"
+msgstr "Seleziona tutti i gruppi"
+
+msgctxt "#32163"
+msgid "Add a list"
+msgstr "Aggiungi una lista"
+
+msgctxt "#32164"
+msgid "partly selected"
+msgstr "selezionato in parte"
+
 msgctxt "#32165"
 msgid "space"
 msgstr "spazio"
@@ -457,6 +485,10 @@ msgstr "parentesi graffa chiusa"
 msgctxt "#32197"
 msgid "tilde"
 msgstr "tilde"
+
+msgctxt "#32198"
+msgid "Refresh the list"
+msgstr "Aggiorna la lista"
 
 msgctxt "#32200"
 msgid "Speech and braille"
