@@ -7,7 +7,7 @@ from . import details
 from .base import Reader, control_text
 from .controls import Control
 from .items import ListItem, position
-from .strings import IMPAIRED, INFORMATION, LOADING, PERCENT, SLIDER, STARS, SWITCH_PROFILE, SYNCED
+from .strings import IMPAIRED, INFORMATION, LOADING, PERCENT, SLIDER, STARS, SWITCH_PROFILE, SYNCED, TIMES
 
 
 class MessageReader(Reader):
@@ -141,6 +141,42 @@ class InfoReader(Reader):
 
     def window_details(self):
         return unique([self.title()] + self.facts() + self.window_texts())
+
+
+class PlayingInfoReader(Reader):
+    """The information shown over the video: what is playing and, on live TV, what comes next."""
+    NEXT = 19031
+
+    def intro(self):
+        def get(name):
+            return clean(info('VideoPlayer.' + name))
+
+        texts = [get('ChannelName'), get('TVShowTitle'), get('Title'), get('EpisodeName'), get('Year')]
+        if get('ChannelName'):
+            texts.append(self.hours(get('StartTime'), get('EndTime')))
+        texts.append(get('Plot'))
+        if get('NextTitle'):
+            following = [get('NextTitle'), self.hours(get('NextStartTime'), get('NextEndTime'))]
+            texts.append('{}: {}'.format(ktr(self.NEXT), ', '.join(text for text in following if text)))
+        return unique(texts)
+
+    @staticmethod
+    def hours(start, end):
+        return tr(TIMES).format(start, end) if start and end else start
+
+    def focus(self, control_id):
+        return None  # only an invisible button
+
+    def item_details(self, control_id):
+        return self.intro()
+
+    def window_details(self):
+        return unique([self.title()] + self.intro())
+
+
+class ProgrammeInfoReader(InfoReader):
+    """A programme of the TV guide, or a recording."""
+    names = {61: lambda: ktr(207)}  # button without label over the plot
 
 
 class VideoInfoReader(InfoReader):

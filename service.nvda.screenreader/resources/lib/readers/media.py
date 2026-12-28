@@ -1,11 +1,15 @@
 """Home, and the windows that browse media, add-ons, files and live TV."""
+import re
+
 from ..kodi import cond, info, ktr, tr
 from ..textutil import clean
+from . import details
 from .base import Reader, control_text
-from .items import LIVE_TV_PATH, ListItem
+from .items import LIVE_TV_PATH, GuideProgramme, ListItem, is_guide_grid
 from .strings import FULLSCREEN, LEFT_PANE, MAIN_MENU, NEXT, OPTIONS, PAUSE, PLAY, RIGHT_PANE, STOP
 
 SIDE_MENU = 9000
+_CLIENT_SUFFIX = re.compile(r'@-?\d+$')  # Kodi 21 calls a group of channels 'All channels@-1'
 # Library folders have names such as 'Titles', which say little without the name of the section.
 SECTIONS = (('videodb://movies/', 342), ('videodb://tvshows/', 20343), ('videodb://musicvideos/', 20389))
 
@@ -86,7 +90,42 @@ class LiveTvReader(MediaReader):
         return path if path.startswith(LIVE_TV_PATH) else LIVE_TV_PATH + path
 
     def folder_name(self):
-        return '' if self.window_id in self.dialogs else super().folder_name()
+        if self.window_id in self.dialogs:
+            return ''
+        name = _CLIENT_SUFFIX.sub('', super().folder_name())
+        return '' if name in ('tv', 'radio') else name  # a piece of the path, not a name
+
+
+class GuideReader(LiveTvReader):
+    """The programme guide. In its grid, up and down change channel, left and right move through the hours:
+    the channel is spoken when it changes, the date when the day changes."""
+
+    def __init__(self, window_id):
+        super().__init__(window_id)
+        self._day = clean(info('System.Date'))
+
+    def element(self, control_id):
+        return GuideProgramme(control_id) if is_guide_grid(control_id) else super().element(control_id)
+
+    def place(self, element):
+        if isinstance(element, GuideProgramme):
+            return element.channel, element.channel
+        return super().place(element)
+
+    def focus(self, control_id):
+        focus = super().focus(control_id)
+        if focus and is_guide_grid(control_id):
+            self._day = clean(info('ListItem.StartDate')) or self._day
+        return focus
+
+    def description(self, element):
+        text = super().description(element)
+        if isinstance(element, GuideProgramme) and element.day and text and element.day != self._day:
+            return '{}, {}'.format(element.day, text)
+        return text
+
+    def item_details(self, control_id):
+        return details.item_texts() if is_guide_grid(control_id) else super().item_details(control_id)
 
 
 class GuideControlsReader(Reader):

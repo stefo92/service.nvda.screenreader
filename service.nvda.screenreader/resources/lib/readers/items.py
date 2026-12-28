@@ -1,5 +1,9 @@
 """Describes the focused item of a list."""
-from ..kodi import cond, info, tr
+import calendar
+import re
+import time
+
+from ..kodi import cond, info, ktr, tr
 from ..textutil import clean, unique
 from .controls import strip_brackets
 from .strings import (DISABLED, EMPTY_LIST, EPISODE_NUMBER, EPISODES, EPISODES_LEFT, FOLDER, LOADING, NOT_SELECTED,
@@ -164,3 +168,61 @@ class ListItem:
         start, end = self.get('StartTime'), self.get('EndTime')
         facts.append(tr(TIMES).format(start, end) if start and end else start)
         return facts
+
+
+NO_INFORMATION, NOW = 19055, 19030
+LONGEST_PROGRAMME = 12 * 3600  # Kodi fills a channel without a guide with one 'programme' of several days
+_GUIDE_PATH = re.compile(r'pvr://guide/.*/(\d+)-(\d+)-(\d+) (\d+):(\d+):(\d+)\.epg$')
+
+
+def is_guide_grid(control_id):
+    """The grid of channels and hours. Its rows are the 'items' of the container, so it has no current item."""
+    prefix = 'Container({}).'.format(control_id)
+    return bool(info(prefix + 'NumItems')) and not info(prefix + 'CurrentItem') and info(
+        'ListItem.FolderPath').startswith('pvr://guide/')
+
+
+def seconds(duration):
+    """'1:30:00' or '30:00' in seconds."""
+    parts = duration.split(':')
+    if not all(part.isdigit() for part in parts):
+        return 0
+    return sum(int(part) * 60 ** power for power, part in enumerate(reversed(parts)))
+
+
+class GuideProgramme(ListItem):
+    """The programme selected in the grid. Only the bare 'ListItem.' knows it: 'Container(id).ListItem.' is the
+    channel of the row, with whatever is on air now."""
+
+    def __init__(self, container_id):
+        self.id, self._folder, self._skin, self._prefix = container_id, 'pvr://guide/', None, 'ListItem.'
+        self.raw_label, self.live_tv = self.get('Title') or self.get('Label'), True
+        self.channel = ' '.join(unique([self.get('ChannelNumberLabel'), self.get('ChannelName')]))
+        self.day = self.get('StartDate')
+        self._path = info('ListItem.FolderPath')  # channel, and start in UTC: '.../2026-12-28 16:00:00.epg'
+        self.key = (container_id, self.channel, self._path)
+        self.states = self._states()
+
+    def label(self):
+        return self.raw_label or ktr(NO_INFORMATION)
+
+    def role(self):
+        return ''
+
+    def position(self):
+        return ''
+
+    def is_on_air(self):
+        match = _GUIDE_PATH.match(self._path)
+        if not match:
+            return False
+        start = calendar.timegm(tuple(int(number) for number in match.groups()))
+        return start <= time.time() < start + seconds(self.get('Duration'))
+
+    def description(self):
+        if not self.raw_label and seconds(self.get('Duration')) > LONGEST_PROGRAMME:
+            return ''
+        facts = [ktr(NOW) if self.is_on_air() else '', self.get('EpisodeName')]
+        start, end = self.get('StartTime'), self.get('EndTime')
+        facts.append(tr(TIMES).format(start, end) if start and end else start)
+        return ', '.join(unique(facts))

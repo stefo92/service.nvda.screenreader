@@ -1,10 +1,10 @@
 """Chooses the reader for a window. Ids: xbmc/guilib/WindowIDs.h in Kodi's sources."""
 from .base import Reader
 from .dialogs import (BusyReader, ContextMenuReader, FileBrowserReader, FormReader, InfoReader, LoginReader,
-                      MessageReader, ProgressReader, SliderReader, SubtitlesReader, SystemInfoReader,
+                      MessageReader, PlayingInfoReader, ProgrammeInfoReader, ProgressReader, SliderReader, SubtitlesReader, SystemInfoReader,
                       TextViewerReader, VideoInfoReader, WeatherReader)
 from .keyboard import KeyboardReader, NumericReader
-from .media import FileManagerReader, GuideControlsReader, HomeReader, LiveTvReader, MediaReader
+from .media import FileManagerReader, GuideControlsReader, GuideReader, HomeReader, LiveTvReader, MediaReader
 from .osd import OsdReader, PlayerControlsReader
 from .settings import SettingsReader, SkinSettingsReader
 
@@ -12,7 +12,8 @@ _BY_READER = {
     HomeReader: (10000,),
     MediaReader: (10001, 10002, 10025, 10028, 10040, 10050, 10060, 10500, 10502, 10503, 10821),
     FileManagerReader: (10003,),
-    LiveTvReader: tuple(range(10700, 10712)) + (10608, 10609),
+    LiveTvReader: (10700, 10701, 10703, 10704, 10705, 10706, 10708, 10709, 10710, 10711, 10608, 10609),
+    GuideReader: (10702, 10707),  # TV and radio
     GuideControlsReader: (10613,),
     SystemInfoReader: (10007,),
     LoginReader: (10029,),
@@ -29,7 +30,9 @@ _BY_READER = {
     NumericReader: (10109,),
     PlayerControlsReader: (10114,),
     OsdReader: (10120, 12901),
-    InfoReader: (10135, 10139, 10146, 10600, 10601, 12001),
+    InfoReader: (10135, 10139, 10146, 12001),
+    ProgrammeInfoReader: (10600, 10601),
+    PlayingInfoReader: (10142,),
     VideoInfoReader: (12003,),
     BusyReader: (10138, 10160),
     TextViewerReader: (10147, 11102),

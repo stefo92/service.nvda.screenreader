@@ -30,6 +30,19 @@ Per togliere l'add-on usa `Disinstalla.cmd`. Per aggiornarlo, ripeti l'installaz
 
 Nei video alcune viste dispongono gli elementi in orizzontale: se Su e Giù non dicono nulla, prova Destra e Sinistra. Per avere sempre un elenco verticale premi Sinistra dal primo elemento, scegli il tipo di vista e imposta "Elenco".
 
+## Guida TV
+
+Nella guida dei programmi, a griglia:
+
+- **Su e Giù**: cambi canale. Senti il canale, poi il programma.
+- **Destra e Sinistra**: ti sposti tra gli orari dello stesso canale. "Adesso" indica il programma in onda; la data viene letta quando cambia giorno.
+- **Ctrl+F3**: tutti i dettagli del programma, trama compresa.
+- **Invio**: scheda del programma, con il pulsante per guardare il canale.
+
+Mentre guardi un canale, premi **I** per sentire il programma in onda, la trama e il programma successivo.
+
+Se premendo Destra o Sinistra non senti nulla, premi di nuovo: i programmi lunghi occupano più passi. Sui canali senza guida senti "Nessuna informazione disponibile".
+
 ## Scorciatoie dell'add-on
 
 | Tasti | Funzione |

@@ -1,4 +1,5 @@
 import re
+import time
 from unittest import mock
 
 from tests import base  # first: it sets the import path
@@ -199,6 +200,69 @@ class ListTest(ReaderTestCase):
         self.assertEqual('Rai 1, 20:00 to 20:30', first.description)
         xbmc.labels['Container(10).ListItem.StartTime'] = '21:00'
         self.assertNotEqual(first.key, reader.focus(10).key)
+
+    def show_programme(self, channel, title, start, hours=1, day='Monday', **fields):
+        """What Kodi 21 really answers in the grid of the guide; `start` is relative to now, in hours."""
+        self.show_item(50, '', 5, Label=channel, Title='On air')
+        self.show(50, title)
+        for key in [k for k in xbmc.labels if k.startswith('ListItem.')]:
+            del xbmc.labels[key]
+        utc = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(time.time() + start * 3600))
+        fields.update(Title=title, Label=title, ChannelName=channel, ChannelNumberLabel='2', StartDate=day,
+                      StartTime='s%s' % start, EndTime='e%s' % start, Duration='%02d:00:00' % hours,
+                      FolderPath='pvr://guide/0002/%s.epg' % utc)
+        xbmc.labels.update({'ListItem.' + name: value for name, value in fields.items()})
+
+    def test_guide_grid(self):
+        xbmc.labels['System.Date'] = 'Monday'
+        xbmc.strings.update({items.NOW: 'Now', items.NO_INFORMATION: 'No information available'})
+        for window in (10702, 10707):
+            reader = get_reader(window)
+            self.show_programme('Rai 2', 'Quiz', -.5)
+            self.assertEqual(['2 Rai 2, Quiz', 'Now, s-0.5 to e-0.5'], reader.focus(50).texts())
+            # Right: same title and channel, another programme.
+            self.show_programme('Rai 2', 'Quiz', .5, EpisodeName='Part 2')
+            self.assertEqual(['Quiz', 'Part 2, s0.5 to e0.5'], reader.focus(50).texts())
+            self.assertIs(reader.focus(50), reader.focus(50))
+            # Another day, spoken once.
+            self.show_programme('Rai 2', 'News', 9, day='Tuesday', Plot='The plot')
+            self.assertEqual(['News', 'Tuesday, s9 to e9'], reader.focus(50).texts())
+            self.assertIn('The plot', reader.item_details(50))
+            self.show_programme('Rai 2', 'Film', 10, day='Tuesday')
+            self.assertEqual(['Film', 's10 to e10'], reader.focus(50).texts())
+            # Down: another channel, which has no guide.
+            self.show_programme('Local', '', -5, hours=42, day='Tuesday')
+            self.assertEqual(['2 Local, No information available'], reader.focus(50).texts())
+
+    def test_names_of_live_tv_folders(self):
+        reader = get_reader(10700)
+        for name, spoken in (('All channels@-1', 'All channels'), ('tv', ''), ('Sport', 'Sport')):
+            xbmc.labels['Container.FolderName'] = name
+            self.assertEqual(spoken, reader.folder_name())
+
+    def test_information_over_the_video(self):
+        xbmc.strings[19031] = 'Next'
+        xbmc.labels.update({'VideoPlayer.' + name: value for name, value in {
+            'ChannelName': 'Rai 2', 'Title': 'Quiz', 'StartTime': '17:00', 'EndTime': '18:00', 'Plot': 'The plot',
+            'NextTitle': 'News', 'NextStartTime': '18:00', 'NextEndTime': '18:30'}.items()})
+        reader = get_reader(10142)
+        self.assertEqual(['Rai 2', 'Quiz', '17:00 to 18:00', 'The plot', 'Next: News, 18:00 to 18:30'], reader.intro())
+        self.show(1, '')
+        self.assertIsNone(reader.focus(1))
+
+    def test_plot_button_of_a_programme(self):
+        self.skin.types[61] = 'button'
+        xbmc.strings[207] = 'Plot'
+        self.show(61, '')
+        self.assertEqual('Plot', get_reader(10600).focus(61).label)
+
+    def test_recording_starts_in_the_guide_grid(self):
+        reader = get_reader(10702)
+        self.show_programme('Rai 2', 'Quiz', -.5)
+        first = reader.focus(50)
+        xbmc.conds['ListItem.IsRecording'] = True
+        now = reader.focus(50)
+        self.assertEqual((first.key, 'recording'), (now.key, now.value))
 
     def test_brackets_and_empty_labels(self):
         self.assertEqual('My add-ons', controls.strip_brackets('[My add-ons]'))

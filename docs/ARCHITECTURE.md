@@ -54,3 +54,10 @@ the `xbmcgui.Window` object was already destroyed (so never chain `Window(w).get
 variable) or, more rarely, if the window closes in between. Never do it while polling; prefer infolabels and `skinxml`. The settings
 and smart playlist readers do it once per focus change, after focus has settled, because nothing else gives the value of settings
 that are lists of choices.
+
+## The grid of the TV guide
+
+In Kodi 21 the `epggrid` control answers as a container whose items are the channels: `Container(id).ListItem.` is
+the channel of the row with what is on air now, whatever programme is selected, and `CurrentItem` is empty. Only the
+bare `ListItem.` is the selected programme (see `GuideProgramme` in `readers/items.py`). A channel without a guide has
+one untitled programme that lasts for days.
